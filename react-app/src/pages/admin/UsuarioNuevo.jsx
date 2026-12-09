@@ -23,6 +23,8 @@ function UsuarioNuevo() {
         apellidos: datos.apellidos.trim(),
         correo: datos.correo.trim().toLowerCase(),
         contrasena: datos.contrasena,
+        fechaNacimiento: datos.fechaNacimiento, telefono: datos.telefono,
+        region: datos.region, comuna: datos.comuna, direccion: datos.direccion,
         rol: datos.rol.toUpperCase()
       })
 

@@ -98,6 +98,10 @@ function calcularDigitoVerificador(cuerpo) {
   return String(digito)
 }
 
+export function normalizarRun(valor) {
+  return String(valor ?? '').trim().toUpperCase().replace(/[.-]/g, '')
+}
+
 export function runValido(valor) {
   if (vacio(valor)) {
     return ""

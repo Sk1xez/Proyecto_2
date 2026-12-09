@@ -2,13 +2,15 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import CampoFormulario from './CampoFormulario'
+import { listar, comunasDe } from '../data/regiones'
 import {
   requerido,
   largoMaximo,
   correoValido,
   contrasenaValida,
   runValido,
-  coincideClave
+  normalizarRun,
+  coincideClave, fechaNoFutura, telefonoValido, direccionValida
 } from '../utils/validaciones'
 
 const ROLES = [
@@ -25,7 +27,7 @@ const VALORES_VACIOS = {
   correo: '',
   contrasena: '',
   confirmar: '',
-  rol: ''
+  rol: '', fechaNacimiento: '', telefono: '', region: '', comuna: '', direccion: ''
 }
 
 function FormularioUsuario({
@@ -50,7 +52,8 @@ function FormularioUsuario({
   function cambiar(campo, valor) {
     setValores((previos) => ({
       ...previos,
-      [campo]: valor
+      [campo]: valor,
+      ...(campo === 'region' ? { comuna: '' } : {})
     }))
 
     setErrores((previos) => ({
@@ -94,7 +97,11 @@ function FormularioUsuario({
           coincideClave(v.confirmar, v.contrasena)
         : '',
 
-      rol: requerido(v.rol)
+      rol: requerido(v.rol),
+      fechaNacimiento: fechaNoFutura(v.fechaNacimiento),
+      telefono: telefonoValido(v.telefono),
+      region: requerido(v.region), comuna: requerido(v.comuna),
+      direccion: requerido(v.direccion) || direccionValida(v.direccion)
     }
 
     if (verificarUnico) {
@@ -118,12 +125,14 @@ function FormularioUsuario({
     if (hayErrores) return
 
     onGuardar({
-      run: v.run.trim(),
+      run: normalizarRun(v.run),
       nombre: v.nombre.trim(),
       apellidos: v.apellidos.trim(),
       correo: v.correo.trim().toLowerCase(),
       contrasena: v.contrasena,
-      rol: v.rol
+      rol: v.rol, fechaNacimiento: v.fechaNacimiento || null,
+      telefono: v.telefono.trim() || null, region: v.region,
+      comuna: v.comuna, direccion: v.direccion.trim()
     })
   }
 
@@ -186,6 +195,7 @@ function FormularioUsuario({
             }
             id="usuario-contrasena"
             tipoEntrada="password"
+            autoComplete="new-password"
             valor={valores.contrasena}
             onChange={(valor) =>
               cambiar('contrasena', valor)
@@ -209,6 +219,7 @@ function FormularioUsuario({
             }
             id="usuario-confirmar"
             tipoEntrada="password"
+            autoComplete="new-password"
             valor={valores.confirmar}
             onChange={(valor) =>
               cambiar('confirmar', valor)
@@ -229,6 +240,14 @@ function FormularioUsuario({
         opciones={ROLES}
         deshabilitado={deshabilitado}
       />
+
+      <div className="row g-3 mb-3">
+        <div className="col-md-6"><CampoFormulario etiqueta="Fecha de nacimiento" id="usuario-fecha" tipoEntrada="date" valor={valores.fechaNacimiento} onChange={v => cambiar('fechaNacimiento', v)} error={errores.fechaNacimiento} deshabilitado={deshabilitado} /></div>
+        <div className="col-md-6"><CampoFormulario etiqueta="Teléfono" id="usuario-telefono" tipoEntrada="tel" valor={valores.telefono} onChange={v => cambiar('telefono', v)} error={errores.telefono} deshabilitado={deshabilitado} /></div>
+        <div className="col-md-6"><CampoFormulario etiqueta="Región" id="usuario-region" tipo="select" valor={valores.region} onChange={v => cambiar('region', v)} error={errores.region} opciones={[{valor:'', texto:'Seleccione la región'}, ...listar().map(r => ({valor:r.nombre,texto:r.nombre}))]} deshabilitado={deshabilitado} /></div>
+        <div className="col-md-6"><CampoFormulario etiqueta="Comuna" id="usuario-comuna" tipo="select" valor={valores.comuna} onChange={v => cambiar('comuna', v)} error={errores.comuna} opciones={[{valor:'', texto:'Seleccione la comuna'}, ...comunasDe(valores.region).map(c => ({valor:c,texto:c}))]} deshabilitado={deshabilitado} /></div>
+        <div className="col-12"><CampoFormulario etiqueta="Dirección" id="usuario-direccion" tipo="textarea" valor={valores.direccion} onChange={v => cambiar('direccion', v)} error={errores.direccion} contador={300} deshabilitado={deshabilitado} /></div>
+      </div>
 
       <div className="d-flex gap-2">
         <button

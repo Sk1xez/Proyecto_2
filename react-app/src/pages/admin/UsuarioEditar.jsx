@@ -90,6 +90,8 @@ function UsuarioEditar() {
         // null conserva la contraseña existente.
         contrasena: datos.contrasena || null,
 
+        fechaNacimiento: datos.fechaNacimiento, telefono: datos.telefono,
+        region: datos.region, comuna: datos.comuna, direccion: datos.direccion,
         rol: datos.rol.toUpperCase()
       })
 
@@ -189,6 +191,8 @@ function UsuarioEditar() {
           correo: usuario.correo || '',
           contrasena: '',
           confirmar: '',
+          fechaNacimiento: usuario.fechaNacimiento || '', telefono: usuario.telefono || '',
+          region: usuario.region || '', comuna: usuario.comuna || '', direccion: usuario.direccion || '',
           rol: ROLES[usuario.rol] || ''
         }}
         onGuardar={guardar}

@@ -11,6 +11,7 @@ import {
   correoValido,
   contrasenaValida,
   runValido,
+  normalizarRun,
   coincideClave,
   fechaNoFutura,
   telefonoValido,
@@ -78,7 +79,7 @@ function Registro() {
       telefono: telefonoValido(v.telefono),
       region: requerido(v.region),
       comuna: requerido(v.comuna),
-      direccion: direccionValida(v.direccion)
+      direccion: requerido(v.direccion) || direccionValida(v.direccion)
     }
   }
 
@@ -101,11 +102,15 @@ function Registro() {
 
     try {
       await api.post('/auth/registro', {
-        run: valores.run.trim().toUpperCase(),
+        run: normalizarRun(valores.run),
         nombre: valores.nombre.trim(),
         apellidos: valores.apellidos.trim(),
         correo: valores.correo.trim().toLowerCase(),
-        contrasena: valores.contrasena
+        contrasena: valores.contrasena,
+        fechaNacimiento: valores.fecha || null,
+        telefono: valores.telefono.trim() || null,
+        region: valores.region, comuna: valores.comuna,
+        direccion: valores.direccion.trim()
       })
 
       setValores(VALORES_INICIALES)
@@ -197,6 +202,7 @@ function Registro() {
                       etiqueta="Contraseña"
                       id="contrasena"
                       tipoEntrada="password"
+                      autoComplete="new-password"
                       valor={valores.contrasena}
                       onChange={(valor) => cambiar('contrasena', valor)}
                       error={errores.contrasena}
@@ -208,6 +214,7 @@ function Registro() {
                       etiqueta="Confirmar contraseña"
                       id="confirmar"
                       tipoEntrada="password"
+                      autoComplete="new-password"
                       valor={valores.confirmar}
                       onChange={(valor) => cambiar('confirmar', valor)}
                       error={errores.confirmar}

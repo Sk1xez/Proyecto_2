@@ -22,7 +22,7 @@ function CarritoPage() {
 
     if (encontrado) {
       setCupon(encontrado)
-      setMensajeCupon({ tipo: 'success', texto: 'Cupón aplicado' })
+      setMensajeCupon({ tipo: 'success', texto: 'Cupón válido para la estimación. El pago simulado no aplica este descuento.' })
     } else {
       setCupon(null)
       setMensajeCupon({ tipo: 'danger', texto: 'El cupón no existe' })

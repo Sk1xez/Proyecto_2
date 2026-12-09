@@ -10,9 +10,14 @@ function CampoFormulario({
   opciones,
   contador,
   deshabilitado = false,
+  autoComplete,
   children
 }) {
   const claseControl = error ? 'is-invalid' : ''
+  const tokens = { nombre: 'given-name', apellidos: 'family-name', correo: 'email', fecha: 'bday', telefono: 'tel-national', region: 'address-level1', comuna: 'address-level2', direccion: 'street-address', calle: 'address-line1', departamento: 'address-line2', confirmar: 'new-password' }
+  const campo = id?.replace(/^usuario-/, '')
+  const autocompletar = autoComplete ?? tokens[campo]
+  const ayuda = [contador !== undefined && `${id}-contador`, error && `${id}-error`].filter(Boolean).join(' ') || undefined
 
   return (
     <div className="mb-3">
@@ -23,6 +28,10 @@ function CampoFormulario({
       {tipo === 'textarea' && (
         <textarea
           id={id}
+          name={id}
+          autoComplete={autocompletar}
+          aria-invalid={Boolean(error)}
+          aria-describedby={ayuda}
           className={`form-control ${claseControl}`}
           rows="4"
           value={valor}
@@ -35,6 +44,10 @@ function CampoFormulario({
       {tipo === 'select' && (
         <select
           id={id}
+          name={id}
+          autoComplete={autocompletar}
+          aria-invalid={Boolean(error)}
+          aria-describedby={ayuda}
           className={`form-select ${claseControl}`}
           value={valor}
           disabled={deshabilitado}
@@ -53,6 +66,10 @@ function CampoFormulario({
       {tipo === 'input' && (
         <input
           id={id}
+          name={id}
+          autoComplete={autocompletar}
+          aria-invalid={Boolean(error)}
+          aria-describedby={ayuda}
           type={tipoEntrada}
           className={`form-control ${claseControl}`}
           value={valor}
@@ -63,13 +80,13 @@ function CampoFormulario({
       )}
 
       {contador !== undefined && (
-        <div className="form-text text-end">
+        <div id={`${id}-contador`} className="form-text text-end">
           {String(valor).length}/{contador}
         </div>
       )}
 
       {error && (
-        <div className="invalid-feedback" role="alert">
+        <div id={`${id}-error`} className="invalid-feedback" role="alert">
           {error}
         </div>
       )}

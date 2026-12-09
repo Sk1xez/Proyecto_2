@@ -31,10 +31,10 @@ function Checkout() {
     nombre: sesion?.nombre || '',
     apellidos: sesion?.apellidos || '',
     correo: sesion?.correo || '',
-    calle: '',
+    calle: sesion?.direccion || '',
     departamento: '',
-    region: '',
-    comuna: '',
+    region: sesion?.region || '',
+    comuna: comunasDe(sesion?.region).includes(sesion?.comuna) ? sesion.comuna : '',
     indicaciones: ''
   })
 
@@ -77,7 +77,7 @@ function Checkout() {
 
       calle:
         requerido(valores.calle) ||
-        largoMaximo(valores.calle, 200),
+        largoMaximo(valores.calle, 300),
 
       departamento: largoMaximo(valores.departamento, 100),
 

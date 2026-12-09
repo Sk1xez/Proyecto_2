@@ -31,15 +31,18 @@ function ResumenCarrito({
         )}
 
         <p className="d-flex justify-content-between fw-bold fs-5">
-          <span>Total</span>
+          <span>{cupon ? 'Total estimado' : 'Total'}</span>
           <span>{formatoPrecio(totalFinal)}</span>
         </p>
+
+        {cupon && <p className="small text-muted">Total real del pago simulado: {formatoPrecio(total)}. El servidor todavía no aplica cupones.</p>}
 
         <div className="input-group mb-2">
           <input
             type="text"
             className="form-control"
             placeholder="Código de cupón"
+            aria-label="Código de cupón"
             value={codigoCupon}
             onChange={(evento) => onCodigoCuponChange(evento.target.value)}
             disabled={deshabilitado}

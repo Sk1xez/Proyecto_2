@@ -51,7 +51,7 @@ function Contacto() {
 
     setValores(VALORES_INICIALES)
     setErrores(ERRORES_INICIALES)
-    setMensajeExito('Mensaje enviado correctamente.')
+    setMensajeExito('Formulario validado correctamente. En esta versión de demostración no se envía ningún mensaje.')
   }
 
   return (

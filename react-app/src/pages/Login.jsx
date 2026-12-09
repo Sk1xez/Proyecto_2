@@ -124,6 +124,7 @@ function Login() {
                   etiqueta="Contraseña"
                   id="contrasena"
                   tipoEntrada="password"
+                  autoComplete="current-password"
                   valor={valores.contrasena}
                   onChange={(valor) => cambiar('contrasena', valor)}
                   error={errores.contrasena}

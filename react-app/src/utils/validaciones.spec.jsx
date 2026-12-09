@@ -1,6 +1,11 @@
-import { runValido, correoValido, contrasenaValida, fechaNoFutura, MENSAJES } from './validaciones'
+import { normalizarRun, runValido, correoValido, contrasenaValida, fechaNoFutura, MENSAJES } from './validaciones'
 
 describe('Validaciones de usuario', () => {
+  it('normaliza el RUN antes de enviarlo al servidor', () => {
+    expect(normalizarRun(' 90.000.001-4 ')).toBe('900000014')
+    expect(normalizarRun('1.000.005-k')).toBe('1000005K')
+  })
+
   it('debería validar RUN con casos válidos e inválidos (módulo 11)', () => {
     const validos = ['202824846', '17345672', '21555223', '20456787', '20123451', '90.000.001-4']
 

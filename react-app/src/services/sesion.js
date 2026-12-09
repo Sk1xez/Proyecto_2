@@ -38,7 +38,11 @@ export function sesionDesdeRespuesta(respuesta) {
     throw new Error('El servidor no entregó una sesión válida.')
   }
   const { id, nombre, apellidos, correo, token } = respuesta
-  return { id, nombre, apellidos, correo, rol, token }
+  const datosEntrega = {}
+  for (const campo of ['direccion', 'region', 'comuna']) {
+    if (typeof respuesta[campo] === 'string') datosEntrega[campo] = respuesta[campo]
+  }
+  return { id, nombre, apellidos, correo, rol, token, ...datosEntrega }
 }
 
 export function guardarSesion(sesion, aviso) {
